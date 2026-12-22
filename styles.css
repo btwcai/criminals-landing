@@ -1,0 +1,341 @@
+
+:root {
+  --cream: #f0e8df;
+  --muted: #c9b9a9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: #211b17;
+  color: var(--cream);
+  font-family: "Inter", sans-serif;
+  overflow: hidden;
+}
+
+.launch-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  padding: 32px 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* HEADER */
+
+.topbar {
+  position: absolute;
+  top: 32px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.wordmark {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.wordmark span {
+  display: none;
+}
+
+.topbar-label {
+  color: var(--cream);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+/* FULL SCREEN IMAGE */
+
+.hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  aspect-ratio: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 0;
+  isolation: isolate;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 10, 7, 0.20);
+  z-index: -1;
+}
+
+/* CENTER CONTENT */
+
+.glass-panel {
+  position: relative;
+  z-index: 2;
+  width: min(490px, 85%);
+  padding: 0;
+  text-align: center;
+  transform: translateY(25px);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* Remove the old headline and slogan from the center */
+
+.eyebrow,
+.glass-panel h1,
+.description {
+  display: none;
+}
+
+/* EMAIL FORM */
+
+.subscribe-form {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subscribe-form input {
+  width: 100%;
+  padding: 17px 22px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,.65);
+  background: rgba(255,255,255,.13);
+  color: white;
+  outline: none;
+  font-size: 13px;
+  backdrop-filter: blur(8px);
+}
+
+.subscribe-form input::placeholder {
+  color: rgba(255,255,255,.80);
+}
+
+.subscribe-form input:focus {
+  border-color: white;
+}
+
+.subscribe-form button {
+  padding: 17px 22px;
+  border: none;
+  border-radius: 50px;
+  background: var(--cream);
+  color: #2a211a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: background .2s, transform .2s;
+}
+
+.subscribe-form button:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.subscribe-form button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.form-message {
+  min-height: 16px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--cream);
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+  margin-top: 27px;
+}
+
+.countdown-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.countdown {
+  margin-top: 17px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.time-unit {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.time-unit span {
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-unit small {
+  font-size: 7px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.time-separator {
+  font-size: 23px;
+  color: #c5b5a5;
+  margin-top: -12px;
+}
+
+/* FOOTER */
+
+.footer {
+  position: absolute;
+  bottom: 32px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 0;
+  color: var(--cream);
+  font-size: 9px;
+  letter-spacing: 2px;
+  z-index: 10;
+}
+
+/* EST. 2026 centered */
+
+.footer > :first-child {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+/* Slogan at bottom right */
+
+.footer > :last-child {
+  margin-left: auto;
+  text-align: right;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  body {
+    overflow: auto;
+  }
+
+  .launch-page {
+    min-height: 100svh;
+    height: 100svh;
+    padding: 20px 16px;
+  }
+
+  .topbar {
+    top: 22px;
+    left: 20px;
+    right: 20px;
+  }
+
+  .wordmark {
+    font-size: 19px;
+  }
+
+  .topbar-label {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero-image {
+    object-position: center;
+  }
+
+  .glass-panel {
+    width: 90%;
+  }
+
+  .subscribe-form input,
+  .subscribe-form button {
+    padding: 15px 18px;
+  }
+
+  .countdown {
+    gap: 8px;
+  }
+
+  .time-unit span {
+    font-size: 25px;
+  }
+
+  .time-unit small {
+    font-size: 6px;
+  }
+
+  .footer {
+    bottom: 22px;
+    left: 20px;
+    right: 20px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}

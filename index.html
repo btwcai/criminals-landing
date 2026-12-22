@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#211b17">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/criminals-logo.png?v=3">
+  <title>CRIMINALS — Coming Soon</title>
+  <meta name="description" content="Proper culture. Join CRIMINALS for the launch.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="launch-page">
+
+    <header class="topbar">
+      <a href="/" class="wordmark">CRIMINALS</a>
+      <span class="topbar-label">PROPER CULTURE</span>
+    </header>
+
+    <section class="hero">
+
+      <img
+        class="hero-image"
+        src="assets/images/hero-launch.jpeg"
+        alt="CRIMINALS embossed leather emblem"
+      >
+
+      <div class="hero-overlay"></div>
+
+      <section class="glass-panel">
+
+        <form id="subscribe-form" class="subscribe-form">
+          <label for="email" class="sr-only">Email address</label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+          >
+
+          <button type="submit" id="subscribe-button">
+            <span>KEEP ME POSTED</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+
+        <div class="countdown-section">
+          <p class="countdown-label">THE WEBSITE OPENS IN</p>
+
+          <div class="countdown" id="countdown">
+
+            <div class="time-unit">
+              <span id="days">10</span>
+              <small>DAYS</small>
+            </div>
+
+            <span class="time-separator">:</span>
+
+            <div class="time-unit">
+              <span id="hours">00</span>
+              <small>HOURS</small>
+            </div>
+
+            <span class="time-separator">:</span>
+
+            <div class="time-unit">
+              <span id="minutes">00</span>
+              <small>MINUTES</small>
+            </div>
+
+            <span class="time-separator">:</span>
+
+            <div class="time-unit">
+              <span id="seconds">00</span>
+              <small>SECONDS</small>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>EST. 2026</span>
+      <span>WE OFFER CULTURE, NOT BRANDS.</span>
+    </footer>
+
+  </main>
+</body>
+</html>
