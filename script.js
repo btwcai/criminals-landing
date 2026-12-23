@@ -3,20 +3,16 @@
 // CRIMINALS — LAUNCH COUNTDOWN
 // =====================================
 
-// Fecha provisional: 10 días desde el primer lanzamiento.
-// Después la sustituiremos por una fecha fija.
 const launchDate = new Date("2027-01-02T10:00:00-05:00");
 
 function updateCountdown() {
   const now = new Date();
-  const difference = launchDate.getTime() - now.getTime();
+  const difference = Math.max(0, launchDate.getTime() - now.getTime());
 
-  const safeDifference = Math.max(0, difference);
-
-  const days = Math.floor(safeDifference / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((safeDifference / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((safeDifference / (1000 * 60)) % 60);
-  const seconds = Math.floor((safeDifference / 1000) % 60);
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
 
   document.getElementById("days").textContent =
     String(days).padStart(2, "0");
@@ -36,26 +32,89 @@ setInterval(updateCountdown, 1000);
 
 
 // =====================================
-// CRIMINALS — SUBSCRIPTION FORM
+// CRIMINALS — SUPABASE SUBSCRIPTION
 // =====================================
+
+// Supabase project configuration
+const SUPABASE_URL =
+  "https://ejhhhgwqnxzavdngillv.supabase.co";
+
+// Replace this with your Supabase publishable
+// key (or legacy anon public key).
+const SUPABASE_ANON_KEY = "sb_publishable_VAFTckKBmtmzx9rzKx2AEw_xcjT02sl";
+
+const SUBSCRIBE_ENDPOINT =
+  `${SUPABASE_URL}/functions/v1/subscribe`;
 
 const form = document.getElementById("subscribe-form");
 const emailInput = document.getElementById("email");
+const consentInput = document.getElementById("marketing-consent");
 const formMessage = document.getElementById("form-message");
 const submitButton = document.getElementById("subscribe-button");
 
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const email = emailInput.value.trim();
+  const email = emailInput.value.trim().toLowerCase();
 
   if (!email) {
     formMessage.textContent = "Please enter your email address.";
     return;
   }
 
-  formMessage.textContent =
-    "Subscription system coming soon. Stay tuned.";
+  if (!consentInput.checked) {
+    formMessage.textContent = "Please accept the consent to continue.";
+    return;
+  }
 
-  emailInput.value = "";
+  if (
+    !SUPABASE_ANON_KEY ||
+    SUPABASE_ANON_KEY === "PASTE_YOUR_PUBLIC_KEY_HERE"
+  ) {
+    formMessage.textContent = "Subscription is not configured yet.";
+    console.error("Supabase public key is missing.");
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.style.opacity = "0.6";
+  formMessage.textContent = "Processing your subscription...";
+
+  try {
+    const response = await fetch(SUBSCRIBE_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify({
+        email: email,
+        marketing_consent: true
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || `Request failed (${response.status})`
+      );
+    }
+
+    formMessage.textContent =
+      "Thank you. Welcome to CRIMINALS.";
+
+    emailInput.value = "";
+    consentInput.checked = false;
+
+  } catch (error) {
+    console.error("Subscription error:", error);
+
+    formMessage.textContent =
+      error.message || "Something went wrong. Please try again.";
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.style.opacity = "1";
+  }
 });
