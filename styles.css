@@ -1,7 +1,14 @@
 
+/* =====================================
+   CRIMINALS — COASTAL EDITION
+===================================== */
+
 :root {
-  --cream: #f0e8df;
-  --muted: #c9b9a9;
+  --cream: #FFFDF5;
+  --navy: #0A3656;
+  --ocean: #0B4F6C;
+  --coral: #E85A4F;
+  --espresso: #3D2B1F;
 }
 
 * {
@@ -18,11 +25,13 @@ body {
 
 body {
   min-height: 100vh;
-  background: #211b17;
+  background: #0A3656;
   color: var(--cream);
   font-family: "Inter", sans-serif;
   overflow: hidden;
 }
+
+/* MAIN PAGE */
 
 .launch-page {
   position: relative;
@@ -35,7 +44,9 @@ body {
   justify-content: center;
 }
 
-/* HEADER */
+/* =====================================
+   HEADER
+===================================== */
 
 .topbar {
   position: absolute;
@@ -54,6 +65,7 @@ body {
   font-size: 23px;
   font-weight: 700;
   letter-spacing: -1.5px;
+  text-shadow: 0 2px 8px rgba(0, 35, 48, 0.55);
 }
 
 .wordmark span {
@@ -65,25 +77,22 @@ body {
   font-size: 10px;
   letter-spacing: 2.5px;
   text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 35, 48, 0.55);
 }
 
-/* FULL SCREEN IMAGE */
+/* =====================================
+   HERO / BACKGROUND
+===================================== */
 
 .hero {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  max-width: none;
-  min-height: 0;
-  max-height: none;
-  margin: 0;
-  aspect-ratio: auto;
   display: flex;
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  border-radius: 0;
   isolation: isolate;
 }
 
@@ -100,19 +109,23 @@ body {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(15, 10, 7, 0.20);
+  background: rgba(0, 35, 48, 0.06);
   z-index: -1;
 }
 
-/* CENTER CONTENT */
+/* =====================================
+   SUBSCRIPTION FORM
+===================================== */
 
 .glass-panel {
-  position: relative;
-  z-index: 2;
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   width: min(490px, 85%);
   padding: 0;
   text-align: center;
-  transform: translateY(25px);
+  z-index: 5;
   border: none;
   border-radius: 0;
   background: transparent;
@@ -121,15 +134,11 @@ body {
   box-shadow: none;
 }
 
-/* Remove the old headline and slogan from the center */
-
 .eyebrow,
 .glass-panel h1,
 .description {
   display: none;
 }
-
-/* EMAIL FORM */
 
 .subscribe-form {
   margin-top: 0;
@@ -142,20 +151,20 @@ body {
   width: 100%;
   padding: 17px 22px;
   border-radius: 50px;
-  border: 1px solid rgba(255,255,255,.65);
-  background: rgba(255,255,255,.13);
-  color: white;
+  border: 1px solid rgba(255, 253, 245, 0.75);
+  background: rgba(10, 54, 86, 0.76);
+  color: var(--cream);
   outline: none;
   font-size: 13px;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
 }
 
 .subscribe-form input::placeholder {
-  color: rgba(255,255,255,.80);
+  color: rgba(255, 253, 245, 0.90);
 }
 
 .subscribe-form input:focus {
-  border-color: white;
+  border-color: var(--cream);
 }
 
 .subscribe-form button {
@@ -163,7 +172,7 @@ body {
   border: none;
   border-radius: 50px;
   background: var(--cream);
-  color: #2a211a;
+  color: var(--navy);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -175,7 +184,7 @@ body {
 }
 
 .subscribe-form button:hover {
-  background: white;
+  background: #FFFFFF;
   transform: translateY(-2px);
 }
 
@@ -184,58 +193,118 @@ body {
   cursor: wait;
 }
 
+/* MARKETING CONSENT */
+
+.marketing-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--navy);
+  font-size: 11px;
+  line-height: 1.5;
+  text-shadow: 0 1px 4px rgba(255, 253, 245, 0.9);
+}
+
+.marketing-checkbox {
+  accent-color: var(--coral);
+  flex-shrink: 0;
+}
+
 .form-message {
   min-height: 16px;
   margin-top: 10px;
   font-size: 11px;
-  color: var(--cream);
+  color: var(--navy);
+  text-shadow: 0 1px 4px rgba(255, 253, 245, 0.9);
 }
 
-/* COUNTDOWN */
+/* =====================================
+   COUNTDOWN — BOTTOM LEFT
+===================================== */
 
 .countdown-section {
-  margin-top: 27px;
+  position: absolute;
+  left: 4.5%;
+  bottom: 8%;
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  z-index: 6;
+  text-align: left;
 }
+
+/* COUNTDOWN TITLE */
 
 .countdown-label {
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: var(--muted);
+  display: block;
+  width: max-content;
+  color: var(--ocean);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  text-shadow: 0 1px 4px rgba(255, 253, 245, 0.9);
 }
+
+/* HORIZONTAL COUNTDOWN */
 
 .countdown {
-  margin-top: 17px;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: max-content;
+  gap: 7px;
+  margin-top: 0;
 }
 
-.time-unit {
+/* TIME UNITS */
+
+.countdown .time-unit {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
 }
 
-.time-unit span {
-  font-size: clamp(23px, 3vw, 34px);
-  font-weight: 500;
+.countdown .time-unit span {
+  display: block;
+  background: var(--ocean);
+  color: #FFFFFF;
+  padding: 4px 7px;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 
-.time-unit small {
+.countdown .time-unit small {
+  display: block;
+  background: var(--ocean);
+  color: #FFFFFF;
+  padding: 3px 5px;
   font-size: 7px;
   letter-spacing: 1.5px;
-  color: var(--muted);
 }
 
-.time-separator {
+.countdown .time-separator {
+  display: block;
+  flex: 0 0 auto;
+  background: transparent;
+  color: var(--ocean);
+  padding: 4px 0;
   font-size: 23px;
-  color: #c5b5a5;
-  margin-top: -12px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-/* FOOTER */
+/* =====================================
+   FOOTER
+===================================== */
 
 .footer {
   position: absolute;
@@ -247,27 +316,24 @@ body {
   justify-content: space-between;
   gap: 15px;
   padding: 0;
-  color: var(--cream);
+  color: var(--espresso);
   font-size: 9px;
   letter-spacing: 2px;
   z-index: 10;
 }
 
-/* EST. 2026 centered */
+/* EST. 2026 — BOTTOM RIGHT */
 
 .footer > :first-child {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-}
-
-/* Slogan at bottom right */
-
-.footer > :last-child {
-  margin-left: auto;
+  left: auto;
+  right: 0;
+  transform: none;
   text-align: right;
+  text-shadow: 0 1px 4px rgba(255, 253, 245, 0.75);
 }
+
+/* ACCESSIBILITY */
 
 .sr-only {
   position: absolute;
@@ -278,9 +344,12 @@ body {
   white-space: nowrap;
 }
 
-/* MOBILE */
+/* =====================================
+   MOBILE
+===================================== */
 
 @media (max-width: 650px) {
+
   body {
     overflow: auto;
   }
@@ -310,8 +379,13 @@ body {
     object-position: center;
   }
 
+  /* FORM */
+
   .glass-panel {
+    top: 29%;
+    left: 50%;
     width: 90%;
+    transform: translate(-50%, -50%);
   }
 
   .subscribe-form input,
@@ -319,17 +393,39 @@ body {
     padding: 15px 18px;
   }
 
+  .marketing-label {
+    font-size: 10px;
+  }
+
+  /* COUNTDOWN */
+
+  .countdown-section {
+    left: 5%;
+    bottom: 9%;
+    width: max-content;
+    max-width: 90%;
+  }
+
   .countdown {
-    gap: 8px;
+    gap: 4px;
   }
 
-  .time-unit span {
-    font-size: 25px;
+  .countdown .time-unit span {
+    font-size: 23px;
+    padding: 3px 4px;
   }
 
-  .time-unit small {
+  .countdown .time-unit small {
     font-size: 6px;
+    letter-spacing: 0.8px;
   }
+
+  .countdown .time-separator {
+    font-size: 18px;
+    padding: 3px;
+  }
+
+  /* FOOTER */
 
   .footer {
     bottom: 22px;
@@ -337,5 +433,9 @@ body {
     right: 20px;
     font-size: 7px;
     letter-spacing: 1px;
+  }
+
+  .footer > :first-child {
+    right: 0;
   }
 }

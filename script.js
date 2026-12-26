@@ -3,7 +3,7 @@
 // CRIMINALS — LAUNCH COUNTDOWN
 // =====================================
 
-const launchDate = new Date("2027-01-02T10:00:00-05:00");
+const launchDate = new Date("2027-01-15T10:00:00-05:00");
 
 function updateCountdown() {
   const now = new Date();
